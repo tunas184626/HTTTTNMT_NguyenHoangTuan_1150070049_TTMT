@@ -10,9 +10,14 @@
     "lint": "eslint .",
     "test": "vitest run",
     "test:db": "tsx src/db/integration-check.ts",
+    "test:land-db": "tsx src/db/land-integration-check.ts",
+    "test:land-workflow": "tsx src/db/land-workflow-check.ts",
+    "test:land-acceptance": "tsx src/db/land-acceptance-check.ts",
     "supabase:check": "tsx src/db/supabase-check.ts",
     "db:migrate": "tsx src/db/migrate.ts",
     "db:seed": "tsx src/db/seed.ts",
+    "db:seed-land-demo": "tsx src/db/seed-land-demo.ts",
+    "db:import-land": "tsx src/db/import-land.ts",
     "user:bootstrap": "tsx src/db/bootstrap-user.ts"
   },
   "dependencies": {

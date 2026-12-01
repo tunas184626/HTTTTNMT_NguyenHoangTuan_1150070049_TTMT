@@ -1,0 +1,215 @@
+{
+  "status": "passed",
+  "startedAt": "2026-11-10T15:35:09.707Z",
+  "checks": [
+    {
+      "name": "full CAD snapshot has 21,272 features and 103 quarantined geometries",
+      "passed": true
+    },
+    {
+      "name": "accepted CAD geometries are valid, finite, 2D SRID 0",
+      "passed": true
+    },
+    {
+      "name": "Vietnam midnight boundaries include exactly 238 records",
+      "passed": true
+    },
+    {
+      "name": "status counts and valid completion sample denominator match fixtures",
+      "passed": true
+    },
+    {
+      "name": "type and priority totals equal the filtered server total",
+      "passed": true
+    },
+    {
+      "name": "empty cohorts return zero and no fabricated timing average",
+      "passed": true
+    },
+    {
+      "name": "real CAD and simulated business records remain separate",
+      "passed": true
+    },
+    {
+      "name": "report pagination uses total filtered database count",
+      "passed": true
+    },
+    {
+      "name": "report pages contain all filtered records without duplicates",
+      "passed": true
+    },
+    {
+      "name": "CSV exports the entire snapshot despite list pagination parameters",
+      "passed": true
+    },
+    {
+      "name": "CSV escapes formulas, quotes and multiline content",
+      "passed": true
+    },
+    {
+      "name": "CSV declares UTC timestamps and an attachment filename",
+      "passed": true
+    },
+    {
+      "name": "reversed date ranges are rejected",
+      "passed": true
+    },
+    {
+      "name": "invalid calendar dates are rejected",
+      "passed": true
+    },
+    {
+      "name": "technician cannot modify land-object GPS",
+      "passed": true
+    },
+    {
+      "name": "manager GPS capture retains CAD and stamps actor independently",
+      "passed": true
+    },
+    {
+      "name": "GPS updates enforce optimistic version checks",
+      "passed": true
+    },
+    {
+      "name": "CAD-sized values cannot be saved as GPS",
+      "passed": true
+    },
+    {
+      "name": "GPS negative accuracy is rejected",
+      "passed": true
+    },
+    {
+      "name": "future GPS capture time is rejected",
+      "passed": true
+    },
+    {
+      "name": "GPS actor cannot be supplied by client",
+      "passed": true
+    },
+    {
+      "name": "unrelated technician cannot edit another record GPS",
+      "passed": true
+    },
+    {
+      "name": "reporting technician can save GPS while new",
+      "passed": true
+    },
+    {
+      "name": "clearing GPS clears its metadata without clearing CAD",
+      "passed": true
+    },
+    {
+      "name": "technician cannot change GPS on resolved tasks",
+      "passed": true
+    },
+    {
+      "name": "GPS coverage is counted from stored fields",
+      "passed": true
+    },
+    {
+      "name": "CAD bbox does not mix equal coordinates from other frames",
+      "passed": true
+    },
+    {
+      "name": "CAD bbox requires a frame identifier",
+      "passed": true
+    },
+    {
+      "name": "reversed CAD bbox is rejected",
+      "passed": true
+    },
+    {
+      "name": "GPS geography radius matches the two known nearby samples",
+      "passed": true
+    },
+    {
+      "name": "GPS can compare WGS84 positions across CAD frames when no frame filter is requested",
+      "passed": true
+    },
+    {
+      "name": "GPS rectangular area includes boundary points and excludes distant samples",
+      "passed": true
+    },
+    {
+      "name": "blank radius-query coordinate is not coerced to zero",
+      "passed": true
+    },
+    {
+      "name": "unbounded GPS radius is rejected",
+      "passed": true
+    },
+    {
+      "name": "GPS area validates geographic bounds",
+      "passed": true
+    },
+    {
+      "name": "GPS audit records preserve the original CAD snapshot and responsible actor",
+      "passed": true
+    },
+    {
+      "name": "no business object is orphaned from its source",
+      "passed": true
+    },
+    {
+      "name": "dashboard_21272_source_features: local p95 below the project's 2000 ms test target",
+      "passed": true
+    },
+    {
+      "name": "report_238_filtered_records: local p95 below the project's 2000 ms test target",
+      "passed": true
+    },
+    {
+      "name": "gps_radius: local p95 below the project's 2000 ms test target",
+      "passed": true
+    }
+  ],
+  "metrics": [
+    {
+      "name": "dashboard_21272_source_features",
+      "samples": 10,
+      "minMs": 14.21,
+      "p50Ms": 16.27,
+      "p95Ms": 21.01,
+      "maxMs": 21.01
+    },
+    {
+      "name": "report_238_filtered_records",
+      "samples": 10,
+      "minMs": 9.92,
+      "p50Ms": 12.84,
+      "p95Ms": 16.76,
+      "maxMs": 16.76
+    },
+    {
+      "name": "gps_radius",
+      "samples": 10,
+      "minMs": 5.87,
+      "p50Ms": 6.91,
+      "p95Ms": 11.74,
+      "maxMs": 11.74
+    }
+  ],
+  "environment": {
+    "node": "v24.12.0",
+    "cpu": "13th Gen Intel(R) Core(TM) i7-13620H",
+    "hostMemoryGiB": 16,
+    "database": "land_acceptance_test",
+    "timing": "HTTP end-to-end after JWT/JWKS warm-up; local, not production performance"
+  },
+  "databaseVersion": {
+    "postgres": "PostgreSQL 16.9 (Debian 16.9-1.pgdg110+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 10.2.1-6) 10.2.1 20210110, 64-bit",
+    "postgis": "3.5.2"
+  },
+  "sourceAudit": {
+    "total": 21272,
+    "quarantined": 103,
+    "invalid_accepted": 0
+  },
+  "fixtureScale": {
+    "simulatedObjects": 3,
+    "cohortChanges": 240,
+    "timezoneFilteredChanges": 238,
+    "additionalReporterChange": 1
+  },
+  "completedAt": "2026-11-10T15:35:11.525Z"
+}

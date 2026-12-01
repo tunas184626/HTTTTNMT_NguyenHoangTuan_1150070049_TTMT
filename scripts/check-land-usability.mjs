@@ -1,0 +1,172 @@
+import {chromium,expect} from '@playwright/test'
+import fs from 'node:fs/promises'
+const base=process.env.LAND_USABILITY_BASE_URL ?? 'http://127.0.0.1:5174'
+if(!['127.0.0.1','localhost'].includes(new URL(base).hostname)) throw new Error('Use a local workspace for UI checks')
+const api=async(path)=>{const r=await fetch(`${base}/api/land/${path}`);if(!r.ok) throw new Error(`${path}: ${r.status}`);return r.json()}
+const catalog=await api('catalogs');const space=catalog.spaces.find(s=>s.code==='cad_base').id
+const demo=await api(`objects?cadSpaceId=${space}&isSimulated=true`)
+if(!demo.items.length) throw new Error('This read-only UI audit needs the existing simulated dossiers')
+const before=(await api('objects?limit=1')).meta.total
+let count=0;const pass=(s)=>{count++;console.log(`PASS ${s}`)}
+const browser=await chromium.launch({headless:true});const errors=[]
+const tiles=async(page)=>page.route(/https:\/\/((tile\.openstreetmap\.org)|(server|services)\.arcgisonline\.com)\//,r=>r.fulfill({contentType:'image/svg+xml',body:'<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256"><rect width="256" height="256" fill="#e2e8f0"/></svg>'}))
+const page=await browser.newPage({viewport:{width:1366,height:768}});page.on('pageerror',e=>errors.push(e.message));await tiles(page)
+const nav=async(name)=>page.getByRole('button',{name,exact:true}).click()
+try {
+ await page.goto(base)
+ await nav('Cách sử dụng')
+ const help=page.getByRole('region',{name:'Hướng dẫn sử dụng đất đai',exact:true})
+ await expect(help.getByRole('heading',{name:'Bắt đầu với hồ sơ khu đất',exact:true})).toBeVisible()
+ await help.getByRole('button',{name:'Xem hồ sơ mô phỏng',exact:true}).click()
+ const registry=page.getByRole('region',{name:'Danh mục hồ sơ khu đất',exact:true})
+ await expect(page.getByLabel('Dữ liệu mô phỏng',{exact:true})).toBeChecked()
+ await expect(registry.getByRole('button',{name:'Mở hồ sơ',exact:true}).first()).toBeVisible()
+ pass('the visible user guide opens existing simulated records without creating data')
+ await registry.getByRole('button',{name:'Mở hồ sơ',exact:true}).first().click()
+ const dossier=page.getByRole('region',{name:'Hồ sơ khu đất đầy đủ',exact:true})
+ await expect(dossier).toBeVisible()
+ await page.getByLabel('Dữ liệu mô phỏng',{exact:true}).uncheck()
+ await expect(registry).toBeVisible();await expect(dossier).toHaveCount(0)
+ pass('changing simulation while inside a dossier returns to a usable registry')
+ await page.getByLabel('Dữ liệu mô phỏng',{exact:true}).check()
+ await registry.getByRole('button',{name:'Mở hồ sơ',exact:true}).first().click();await expect(dossier).toBeVisible()
+ await page.getByRole('combobox',{name:'Không gian CAD',exact:true}).selectOption(catalog.spaces.find(s=>s.code==='irrigation').id)
+ await expect(registry).toBeVisible();await expect(dossier).toHaveCount(0)
+ pass('changing the drawing from a dossier no longer produces a blank page')
+ await page.getByRole('combobox',{name:'Không gian CAD',exact:true}).selectOption(space)
+ await nav('Bản đồ địa lý')
+ await expect(page.getByLabel('Trạng thái bản đồ',{exact:true})).toContainText('chưa có GPS')
+ await page.getByLabel('Trạng thái bản đồ',{exact:true}).getByRole('button',{name:'Xem hồ sơ mô phỏng',exact:true}).click()
+ await expect(registry).toBeVisible()
+ pass('simulation without GPS explains the empty geographic map and links to its dossiers')
+ await page.getByLabel('Dữ liệu mô phỏng',{exact:true}).uncheck()
+
+ let failCandidates=true
+ await page.route('**/api/land/candidates?**',r=>failCandidates ? r.fulfill({status:503,json:{error:{message:'Kiểm thử lỗi danh sách ứng viên'}}}) : r.continue())
+ await nav('Ứng viên từ CAD');const candidates=page.getByRole('region',{name:'Ứng viên khu đất từ CAD',exact:true})
+ await expect(candidates.getByRole('alert')).toContainText('Kiểm thử lỗi')
+ await expect(candidates.getByRole('status')).not.toContainText('Đang tải')
+ failCandidates=false;await candidates.getByRole('button',{name:'Thử lại',exact:true}).click();await expect(candidates.locator('article').first()).toBeVisible()
+ pass('candidate fetch failures stop loading and recover through retry')
+ let failRegistry=true
+ await page.route('**/api/land/objects?**',r=>failRegistry ? r.fulfill({status:503,json:{error:{message:'Kiểm thử lỗi danh mục'}}}) : r.continue())
+ await nav('2. Hồ sơ khu đất');await expect(registry.getByRole('alert')).toContainText('Kiểm thử lỗi')
+ await expect(registry.getByRole('status')).not.toContainText('Đang tải')
+ failRegistry=false;await registry.getByRole('button',{name:'Thử lại',exact:true}).click();await expect(registry.getByRole('status')).toContainText('hồ sơ phù hợp')
+ pass('registry fetch failures stop loading and recover through retry')
+ let failSummary=true;let failDetail=false
+ await page.route('**/api/land/reports/summary?**',r=>failSummary ? r.fulfill({status:503,json:{error:{message:'Kiểm thử lỗi tổng hợp'}}}) : r.continue())
+ await page.route('**/api/land/reports/changes?**',r=>failDetail ? r.fulfill({status:503,json:{error:{message:'Kiểm thử lỗi sổ chi tiết'}}}) : r.continue())
+ await nav('Tổng quan & báo cáo');const report=page.getByRole('region',{name:'Tổng quan và báo cáo đất đai',exact:true})
+ await expect(report.getByRole('alert')).toContainText('lỗi tổng hợp')
+ await expect(report.getByRole('status')).not.toContainText('Đang tổng hợp')
+ failSummary=false;await report.getByRole('button',{name:'Thử lại báo cáo',exact:true}).click();await expect(report.getByRole('heading',{name:'Tổng quan & báo cáo',exact:true})).toBeVisible()
+ pass('report summary failures are not disguised as endless loading')
+ failDetail=true;await report.getByRole('button',{name:'Làm mới số liệu',exact:true}).click()
+ await expect(report.getByRole('alert')).toContainText('lỗi sổ chi tiết')
+ await expect(report.getByRole('heading',{name:'Tổng quan & báo cáo',exact:true})).toBeVisible()
+ await page.waitForTimeout(250);await expect(report.getByRole('alert')).toContainText('lỗi sổ chi tiết')
+ failDetail=false;await report.getByRole('button',{name:'Thử lại báo cáo',exact:true}).click();await expect(report.getByRole('alert')).toHaveCount(0)
+ pass('successful summary requests cannot hide a failed detail request')
+
+ await nav('Ứng viên từ CAD');await candidates.getByRole('button',{name:'Lập hồ sơ nháp',exact:true}).first().click()
+ const dialog=page.getByRole('dialog');await expect(dialog).toBeVisible()
+ await expect(dialog).toContainText('chọn vị trí dự kiến của hồ sơ')
+ await expect(dialog.getByRole('button',{name:'Lấy vùng đang xem',exact:true})).toHaveCount(0)
+ pass('position picking explains the draft position and has no inactive spatial-search action')
+ const x=dialog.getByLabel('X dự kiến',{exact:true});const originalX=await x.inputValue()
+ await x.fill('');await expect(x).toHaveValue('')
+ await dialog.getByLabel('Tôi đã chọn vị trí dự kiến để lập hồ sơ nháp.',{exact:true}).check()
+ await dialog.getByRole('button',{name:'Tiếp tục',exact:true}).click();await expect(dialog.getByRole('alert')).toContainText('tọa độ hợp lệ')
+ await x.fill('-123.5');await expect(x).toHaveValue('-123.5');await x.fill(originalX)
+ await dialog.getByLabel('Tôi đã chọn vị trí dự kiến để lập hồ sơ nháp.',{exact:true}).check()
+ await dialog.getByRole('button',{name:'Tiếp tục',exact:true}).click()
+ await expect(dialog.getByLabel('Tên khu đất/công trình',{exact:true})).toBeVisible()
+ pass('draft coordinates can be cleared and edited without silently becoming zero')
+ await dialog.getByRole('button',{name:'Tiếp tục',exact:true}).click()
+ await expect(dialog.getByRole('heading',{name:'Kiểm tra trước khi lưu nháp',exact:true})).toBeVisible()
+ await dialog.getByRole('button',{name:'Lưu hồ sơ nháp',exact:true}).focus()
+ await page.keyboard.press('Tab');await expect(dialog.getByRole('button',{name:'Đóng biểu mẫu',exact:true})).toBeFocused()
+ for(let i=0;i<8;i++){await page.keyboard.press('Tab');if(!await page.evaluate(()=>!!document.activeElement.closest('[role="dialog"]') && document.activeElement.getClientRects().length>0)) throw new Error('Focus escaped into hidden wizard fields')}
+ await expect(page.locator('main.land-app > div').first()).toHaveAttribute('inert','')
+ await page.keyboard.press('Escape');await expect(dialog).toHaveCount(0)
+ pass('confirmation traps keyboard focus on visible controls and Escape restores the workspace')
+
+ await nav('2. Hồ sơ khu đất');await page.getByLabel('Dữ liệu mô phỏng',{exact:true}).check()
+ await page.getByRole('combobox',{name:'Không gian CAD',exact:true}).selectOption(space)
+ await expect(registry.getByRole('button',{name:'Mở hồ sơ',exact:true}).first()).toBeVisible()
+ let release;const gate=new Promise(r=>{release=r})
+ const object=demo.items[0]
+ await page.route(`**/api/land/objects/${object.id}`,async route=>{await gate;await route.continue().catch(()=>{})})
+ await registry.getByRole('button',{name:object.landCode,exact:true}).click()
+ await nav('Cách sử dụng');release();await page.waitForTimeout(500);await expect(help).toBeVisible();await expect(dossier).toHaveCount(0)
+ pass('a delayed dossier response cannot replace a newer navigation choice')
+
+ await fs.mkdir('output/ui-audit',{recursive:true})
+ for(const width of [1366,1024,768,390]) {
+  await page.setViewportSize({width,height:width===390 ? 844 : 768})
+  for(const [slug,name,region] of [['map','Bản đồ địa lý','Bản đồ địa lý khu đất'],['source','1. Nguồn CAD','Danh sách, bản vẽ và chi tiết'],['registry','2. Hồ sơ khu đất','Danh mục hồ sơ khu đất'],['changes','3. Phiếu hiện trạng','Danh sách và chi tiết phiếu hiện trạng'],['candidates','Ứng viên từ CAD','Ứng viên khu đất từ CAD'],['spatial','Tra cứu không gian','Truy vấn không gian'],['report','Tổng quan & báo cáo','Tổng quan và báo cáo đất đai'],['help','Cách sử dụng','Hướng dẫn sử dụng đất đai']]) {
+   await nav(name);const screen=page.getByRole('region',{name:region,exact:true});await expect(screen).toBeVisible()
+   if(['source','spatial'].includes(slug)) await expect(screen.getByText(/ đối tượng CAD trên bản đồ$/)).toBeVisible({timeout:30000})
+   if(slug==='registry') await expect(screen.getByRole('status')).toContainText('hồ sơ phù hợp')
+   if(slug==='candidates') await expect(screen.getByRole('status')).toContainText('feature cần đối chiếu')
+   if(slug==='report') await expect(screen.getByRole('heading',{name:'Tổng quan & báo cáo',exact:true})).toBeVisible()
+   if(slug==='map') await expect(screen.getByText('Đang tải dữ liệu…',{exact:true})).toHaveCount(0)
+   if(!await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)) throw new Error(`${width}px: ${name} overflows horizontally`)
+   if(width===390 && await page.getByRole('navigation',{name:'Không gian làm việc',exact:true}).evaluate(e=>e.clientHeight)>70) throw new Error('Mobile navigation wraps over the workspace')
+   await page.screenshot({path:`output/ui-audit/final-${width}-${slug}.png`,fullPage:true})
+  }
+  pass(`${width}px: all eight workspace views remain reachable without horizontal page overflow`)
+ }
+ await nav('2. Hồ sơ khu đất');await page.getByRole('combobox',{name:'Không gian CAD',exact:true}).selectOption(space)
+ await registry.getByRole('button',{name:'Mở hồ sơ',exact:true}).first().click();await expect(dossier).toBeVisible()
+ for(const name of ['Thông tin chung','Vị trí và phạm vi','Nguồn đối chiếu','Phiếu hiện trạng','Tài liệu hồ sơ','Lịch sử cập nhật']) {
+  await page.getByRole('navigation',{name:'Nội dung hồ sơ',exact:true}).getByRole('button',{name:new RegExp('^'+name)}).click()
+  if(!await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)) throw new Error(`Dossier tab ${name} overflows`)
+ }
+ pass('all six dossier tabs remain usable on a phone-sized screen')
+ await page.getByRole('navigation',{name:'Nội dung hồ sơ',exact:true}).getByRole('button',{name:'Vị trí và phạm vi',exact:true}).click()
+ await page.getByRole('combobox',{name:'Vị trí trong hồ sơ',exact:true}).selectOption('gps')
+ await dossier.getByRole('button',{name:'Về Thông tin chung',exact:true}).click()
+ await expect(dossier.getByRole('region',{name:'GPS thực địa',exact:true})).toBeVisible()
+ pass('the missing-GPS state links directly to the place where GPS is recorded')
+ async function checkDialogSize() {
+  const d=page.getByRole('dialog');await expect(d).toBeVisible()
+  const box=await d.boundingBox()
+  if(!box || box.x<0 || box.x+box.width>390 || box.y<0 || box.y+box.height>844) throw new Error('Phone dialog is outside the viewport')
+  await d.getByRole('button',{name:'Hủy',exact:true}).click();await expect(d).toHaveCount(0)
+ }
+ for(const name of ['Sửa hồ sơ','Đối chiếu / duyệt hồ sơ','Ghi nhận hiện trạng','Xóa hồ sơ']) {await dossier.getByRole('button',{name,exact:true}).click();await checkDialogSize();await expect(dossier).toBeVisible()}
+ pass('edit, review, observation and deletion dialogs fit a phone and cancel cleanly')
+ await nav('3. Phiếu hiện trạng')
+ await page.locator('.lch-list-row').filter({hasText:/MÔ PHỎNG · Kiểm tra hồ sơ/}).first().click()
+ for(const name of ['Sửa nội dung','Phân công','Chuyển trạng thái']) {if(name==='Sửa nội dung')await page.getByRole('button',{name:'Thao tác phiếu',exact:true}).click();await page.getByRole('button',{name,exact:true}).click();await checkDialogSize()}
+ pass('change editing, assignment and status dialogs remain reachable on a phone')
+ await nav('1. Nguồn CAD')
+ await page.locator('.lc-mobile-dock').getByRole('button',{name:/Danh sách/}).click()
+ await page.getByRole('button',{name:/^MÔ PHỎNG · Khu công trình A/}).click()
+ for(const name of ['Tạo hồ sơ từ feature','Lập hồ sơ nháp']) {await page.getByRole('button',{name,exact:true}).click();await checkDialogSize()}
+ pass('source promotion and draft dialogs fit a phone without writing data on cancel')
+ for(const role of ['manager','technician']) {
+  const restricted=await browser.newPage({viewport:{width:1366,height:768}});restricted.on('pageerror',e=>errors.push(e.message));await tiles(restricted)
+  await restricted.route('**/api/land/catalogs',async route=>{const response=await route.fetch();const c=await response.json();c.actor.role=role;c.permissions={...c.permissions,canPromote:false,canDelete:false,canCreateObject:role==='manager',canEditObject:role==='manager',canAssign:role==='manager'};await route.fulfill({response,json:c})})
+  await restricted.goto(base)
+  await restricted.getByRole('button',{name:'Ứng viên từ CAD',exact:true}).click()
+  await expect(restricted.getByRole('region',{name:'Ứng viên khu đất từ CAD',exact:true}).locator('article').first()).toBeVisible()
+  if(role==='technician') await expect(restricted.getByRole('button',{name:'Lập hồ sơ nháp',exact:true})).toHaveCount(0)
+  else await expect(restricted.getByRole('button',{name:'Lập hồ sơ nháp',exact:true}).first()).toBeVisible()
+  await restricted.getByRole('button',{name:'Cách sử dụng',exact:true}).click()
+  await restricted.getByRole('button',{name:'Xem hồ sơ mô phỏng',exact:true}).click()
+  await restricted.getByRole('button',{name:'Mở hồ sơ',exact:true}).first().click()
+  await expect(restricted.getByRole('region',{name:'Hồ sơ khu đất đầy đủ',exact:true})).toBeVisible()
+  await expect(restricted.getByRole('button',{name:'Đối chiếu / duyệt hồ sơ',exact:true})).toHaveCount(0)
+  await expect(restricted.getByRole('button',{name:'Xóa hồ sơ',exact:true})).toHaveCount(0)
+  if(role==='technician') await expect(restricted.getByRole('button',{name:'Sửa hồ sơ',exact:true})).toHaveCount(0)
+  await restricted.close();pass(`${role}: action visibility follows the provided role permissions`)
+ }
+ if((await api('objects?limit=1')).meta.total!==before) throw new Error('Read-only audit unexpectedly created records')
+ if(errors.length) throw new Error(errors.join('; '))
+ pass('the audit creates no actual dossiers and produces no uncaught browser errors')
+ console.log(`Land usability check PASS: ${count} checks`)
+} catch(e) {await page.screenshot({path:'output/ui-audit/usability-failure.png',fullPage:true}).catch(()=>{});throw e}
+finally {await browser.close()}

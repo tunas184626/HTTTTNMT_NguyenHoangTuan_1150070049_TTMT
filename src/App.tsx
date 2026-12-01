@@ -112,6 +112,7 @@ const CadLayoutPreview = lazy(() =>
   import('./components/map/CadLayoutPreview').then((module) => ({ default: module.CadLayoutPreview })),
 )
 const ReportsView = lazy(() => import('./components/reports/ReportsView'))
+const LandWorkspace = lazy(() => import('./components/land/LandWorkspace'))
 const IncidentDetailTabs = lazy(() =>
   import('./components/incidents/IncidentDetailTabs').then((module) => ({ default: module.IncidentDetailTabs })),
 )
@@ -3944,6 +3945,12 @@ function WebGISDashboardPage() {
 
 function App() {
   const { configured, loading, user, profileError, signOut } = useAuth()
+  const [legacyView, setLegacyView] = useState(() => window.location.hash === '#cap-nuoc')
+  useEffect(() => {
+    const changed = () => setLegacyView(window.location.hash === '#cap-nuoc')
+    window.addEventListener('hashchange', changed)
+    return () => window.removeEventListener('hashchange', changed)
+  }, [])
 
   if (loading) {
     return (
@@ -3971,7 +3978,7 @@ function App() {
       </main>
     )
   }
-  return <WebGISDashboardPage />
+  return legacyView ? <><a href="#" className="fixed bottom-4 right-4 z-[1000] rounded-lg bg-blue-700 px-4 py-3 text-sm font-semibold text-white shadow-lg">Về hồ sơ khu đất</a><WebGISDashboardPage /></> : <Suspense fallback={<LoadingPanel label="Đang mở hồ sơ khu đất…" className="h-full" />}><LandWorkspace /></Suspense>
 }
 
 function MapViewportController({

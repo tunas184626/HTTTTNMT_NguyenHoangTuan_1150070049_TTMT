@@ -2,6 +2,20 @@
 @tailwind components;
 @tailwind utilities;
 
+@media print {
+  @page { size: A4 landscape; margin: 12mm; }
+  html, body, #root, .land-app { height: auto !important; overflow: visible !important; background: white !important; }
+  .land-app > header, .land-app > nav, .land-report-controls { display: none !important; }
+  .land-analytics { height: auto !important; overflow: visible !important; padding: 0 !important; }
+  .land-print-report, .land-print-report * { visibility: visible !important; }
+  .land-print-report [style*="visibility: hidden"], .land-print-report [style*="visibility:hidden"], .land-print-report svg [visibility="hidden"] { visibility: hidden !important; }
+  .land-print-report .recharts-tooltip-wrapper { display: none !important; }
+  .land-print-report section, .land-print-report .rounded-xl { break-inside: avoid; box-shadow: none !important; }
+  .land-print-report table { min-width: 0 !important; font-size: 9px; }
+  .land-print-report .overflow-auto { overflow: visible !important; }
+  .land-print-report button { display: none !important; }
+}
+
 :root {
   color: #1e293b;
   font-synthesis: none;
@@ -420,6 +434,26 @@ body {
 }
 
 @layer components {
+  .land-cad-surface { background: #f8fafc; }
+  .land-geographic-marker {
+    background: transparent;
+    border: 0;
+  }
+  .land-geographic-marker span {
+    display: flex;
+    width: 28px;
+    height: 28px;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid white;
+    border-radius: 10px 10px 10px 0;
+    color: white;
+    font-size: 15px;
+    font-weight: 800;
+    box-shadow: 0 2px 7px #0f172a55;
+  }
+  .land-map-card p { margin: 0.5rem 0 0; }
+  .land-geographic:fullscreen { height: 100vh; width: 100vw; }
   .panel {
     @apply rounded-xl border border-slate-200 bg-white;
   }

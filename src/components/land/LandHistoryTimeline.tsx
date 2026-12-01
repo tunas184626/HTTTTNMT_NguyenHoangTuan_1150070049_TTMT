@@ -1,0 +1,20 @@
+import type { LandHistory,LandCatalogs } from '../../types/land'
+const labels: Record<string,string>={ created: 'Tạo hồ sơ',updated: 'Cập nhật thông tin',status_changed: 'Chuyển trạng thái',soft_deleted: 'Xóa mềm',attachment_added: 'Thêm tài liệu',attachment_removed: 'Gỡ tài liệu',source_link_insert: 'Liên kết nguồn',source_link_update: 'Đối chiếu nguồn',source_link_delete: 'Gỡ liên kết nguồn' }
+const fields: Record<string,string>={ name: 'Tên',title: 'Tiêu đề',change_type:'Loại ghi nhận',observed_at:'Thời điểm ghi nhận',resolved_at:'Thời điểm hoàn tất',description: 'Mô tả',object_type: 'Loại hồ sơ',current_use: 'Hiện trạng',record_status: 'Trạng thái hồ sơ',status: 'Trạng thái phiếu',priority: 'Ưu tiên',assigned_to: 'Người phụ trách',resolution_note: 'Kết quả',address_note: 'Địa chỉ',locality_label: 'Địa danh',managing_organization: 'Đơn vị quản lý',declared_area_m2: 'Diện tích theo hồ sơ',area_source: 'Nguồn diện tích',geom_cad: 'Vị trí / phạm vi CAD',gps_point: 'Vị trí GPS',gps_accuracy_m: 'Độ chính xác GPS',review_note: 'Căn cứ đối chiếu',original_name: 'Tên tài liệu' }
+const values:Record<string,string>={draft:'Nháp',pending_review:'Chờ đối chiếu',source_reviewed:'Đã đối chiếu nguồn',archived:'Ngừng theo dõi',new:'Mới ghi nhận',in_progress:'Đang xử lý',resolved:'Đã xử lý',low:'Thấp',medium:'Trung bình',high:'Cao',unknown:'Chưa xác định',other:'Khác'}
+function value(key:string,v: unknown,catalogs?:LandCatalogs) {
+  if (v===null || v===undefined || v==='') return 'Chưa có'
+  if(['geom_cad','gps_point'].includes(key)) return 'Vị trí / phạm vi đã được lưu'
+  if(['observed_at','resolved_at'].includes(key) && typeof v==='string' && Number.isFinite(Date.parse(v))) return new Date(v).toLocaleString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh'})
+  if(key==='assigned_to') return catalogs?.users.find((u)=>u.id===v)?.displayName ?? String(v)
+  const list=key==='object_type' ? catalogs?.objectTypes : key==='current_use' ? catalogs?.currentUses : key==='change_type' ? catalogs?.changeTypes : undefined
+  if(list) return list.find((i)=>i.code===v)?.label ?? String(v)
+  return ['status','record_status','priority'].includes(key) ? values[String(v)] ?? String(v) : typeof v==='object' ? JSON.stringify(v) : String(v)
+}
+export default function LandHistoryTimeline({ history,catalogs,entityLabel='hồ sơ',emptyLabel='Chưa tải được lịch sử.' }: { history: LandHistory[];catalogs?:LandCatalogs;entityLabel?:string;emptyLabel?:string }) {
+  return <ol className="space-y-5">{[...history].reverse().map((event) => {
+    const changes=event.beforeRecord ? Object.keys(fields).filter((k) => JSON.stringify(event.beforeRecord?.[k])!==JSON.stringify(event.afterRecord?.[k])) : []
+    const title=event.eventType==='created' ? 'Tạo '+entityLabel : event.eventType==='soft_deleted' && entityLabel==='phiếu' ? 'Xóa phiếu' : labels[event.eventType] ?? 'Cập nhật '+entityLabel
+    return <li key={event.id} className="border-l-2 border-blue-200 pl-4"><div className="font-semibold">{title}</div>{event.eventType==='status_changed' && event.fromStatus && event.toStatus && <span className="land-history-transition">{values[event.fromStatus] ?? event.fromStatus} → {values[event.toStatus] ?? event.toStatus}</span>}<p className="mt-1 text-xs text-slate-500">{event.actorName} · {new Date(event.occurredAt).toLocaleString('vi-VN',{ timeZone: 'Asia/Ho_Chi_Minh' })}</p>{event.note && <p className="mt-2 break-words whitespace-pre-wrap text-sm">{event.note}</p>}{changes.length>0 && <details className="mt-2 text-xs"><summary className="cursor-pointer font-semibold text-blue-700">Xem trước và sau ({changes.length} trường)</summary><dl className="mt-2 space-y-2">{changes.map((k) => <div key={k} className="rounded border bg-slate-50 p-2"><dt className="font-semibold">{fields[k]}</dt><dd className="mt-1 break-words whitespace-pre-wrap">Trước: {value(k,event.beforeRecord?.[k],catalogs)}</dd><dd className="mt-1 break-words whitespace-pre-wrap">Sau: {value(k,event.afterRecord?.[k],catalogs)}</dd></div>)}</dl></details>}</li>
+  })}{!history.length && <li className="text-sm text-slate-500">{emptyLabel}</li>}</ol>
+}

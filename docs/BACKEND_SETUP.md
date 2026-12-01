@@ -18,15 +18,15 @@ npm run dev
 
 Các địa chỉ kiểm tra:
 
-- `GET http://localhost:3001/api/health/live`: tiến trình API đang chạy.
-- `GET http://localhost:3001/api/health/ready`: kết nối PostgreSQL/PostGIS sẵn sàng.
-- `GET http://localhost:3001/api/assets?type=water_plant`: nhóm nhà máy nước từ database.
-- `GET/POST http://localhost:3001/api/incidents`: danh sách và ghi nhận sự cố.
-- `PATCH http://localhost:3001/api/incidents/:id/status`: chuyển trạng thái có kiểm soát.
-- `GET http://localhost:3001/api/incidents/:id/history`: lịch sử xử lý.
-- `GET http://localhost:3001/api/users/assignees`: danh sách tài khoản có thể nhận xử lý.
-- `GET/PUT http://localhost:3001/api/incidents/:id/assets`: xem hoặc cập nhật nhiều tài sản liên quan.
-- `GET http://localhost:3001/api/reports/summary?from=2026-01-01&to=2026-12-31&region=Duc%20Hoa`: số liệu báo cáo được tổng hợp trực tiếp từ database.
+- `GET http://localhost:3002/api/health/live`: tiến trình API đang chạy.
+- `GET http://localhost:3002/api/health/ready`: kết nối PostgreSQL/PostGIS sẵn sàng.
+- `GET http://localhost:3002/api/assets?type=water_plant`: nhóm nhà máy nước từ database.
+- `GET/POST http://localhost:3002/api/incidents`: danh sách và ghi nhận sự cố.
+- `PATCH http://localhost:3002/api/incidents/:id/status`: chuyển trạng thái có kiểm soát.
+- `GET http://localhost:3002/api/incidents/:id/history`: lịch sử xử lý.
+- `GET http://localhost:3002/api/users/assignees`: danh sách tài khoản có thể nhận xử lý.
+- `GET/PUT http://localhost:3002/api/incidents/:id/assets`: xem hoặc cập nhật nhiều tài sản liên quan.
+- `GET http://localhost:3002/api/reports/summary?from=2026-01-01&to=2026-12-31&region=Duc%20Hoa`: số liệu báo cáo được tổng hợp trực tiếp từ database.
 
 Frontend chờ API tối đa 3,5 giây. Nếu API/database chưa sẵn sàng, bản đồ tự dùng dữ liệu dự phòng và không chặn giao diện.
 

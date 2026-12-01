@@ -1,0 +1,490 @@
+{
+  "reportVersion": 1,
+  "scope": "Khu đất và công trình trên bộ CAD hiện có",
+  "sourceSnapshot": {
+    "path": "public/data/cad-vector/entities.geojson",
+    "sha256": "06a8eb0724ec950cb3adcacd6ae92330b775dcca7a7e8e37edaa071e8f6dda84",
+    "metadataGeneratedAt": "2026-09-09T06:21:47.453Z"
+  },
+  "totalFeatures": 21272,
+  "sourceScopedLayerCount": 162,
+  "counts": {
+    "geometry": {
+      "MultiLineString": 15146,
+      "Point": 5261,
+      "Polygon": 134,
+      "GeometryCollection": 731
+    },
+    "inferredType": {
+      "cad_line": 1126,
+      "pipeline": 416,
+      "supply_zone": 18,
+      "road_background": 6268,
+      "boundary": 8,
+      "layout_artifact": 504,
+      "location_label": 128,
+      "pipe_diameter_label": 121,
+      "canal": 1,
+      "cad_point": 231,
+      "cad_polygon": 34,
+      "main_work_candidate": 8147,
+      "raw_water_lake": 8,
+      "water_plant": 3,
+      "irrigation_label": 2177,
+      "irrigation_point": 690,
+      "irrigation_canal": 1347,
+      "irrigation_area": 45
+    },
+    "sourceGroup": {
+      "cad_base": 8824,
+      "main_works": 8159,
+      "irrigation": 4289
+    },
+    "cadSpace": {
+      "model": 20800,
+      "paper": 472
+    },
+    "cadEntity": {
+      "AcDbPolyline": 13753,
+      "AcDbBlockReference": 1451,
+      "AcDbLine": 470,
+      "AcDbLeader": 12,
+      "AcDb3dPolyline": 36,
+      "AcDb2dPolyline": 29,
+      "AcDbCircle": 70,
+      "AcDbMline": 6,
+      "AcDbArc": 74,
+      "AcDbText": 2502,
+      "AcDbMText": 2714,
+      "AcDbAttribute": 22,
+      "AcDbPoint": 23,
+      "AcDbWipeout": 70,
+      "AcDbTrace": 35,
+      "AcDbHatch": 5
+    },
+    "disposition": {
+      "cad_context_reference": 15752,
+      "drawing_graphic_reference": 78,
+      "exclude_layout": 504,
+      "annotation_reference": 4885,
+      "polygon_needs_semantic_review": 53
+    }
+  },
+  "quality": {
+    "duplicateFeatureIds": 0,
+    "missingSourceReference": 0,
+    "exactGeometryRepeatedFeatures": 8780,
+    "crossSourceExactGeometryRepeatedFeatures": 7862,
+    "exactGeometryComparison": "Exact serialized geometry including vertex order and Z; repetition is a review hint, not proof of duplicate business objects. Not a topological validity check."
+  },
+  "polygonLayers": [
+    {
+      "sourceGroup": "cad_base",
+      "cadLayer": "Leader",
+      "cadSpace": "model",
+      "cadEntityType": "AcDbLeader",
+      "count": 1,
+      "disposition": "drawing_graphic_reference",
+      "sampleFeatureId": "CAD-cad-polygons-E46A-008778"
+    },
+    {
+      "sourceGroup": "cad_base",
+      "cadLayer": "PMV_TEXT",
+      "cadSpace": "model",
+      "cadEntityType": "AcDbWipeout",
+      "count": 33,
+      "disposition": "drawing_graphic_reference",
+      "sampleFeatureId": "CAD-cad-polygons-10719B-008779"
+    },
+    {
+      "sourceGroup": "cad_base",
+      "cadLayer": "Xr_Nen GT$0$DUONG NHUA",
+      "cadSpace": "model",
+      "cadEntityType": "AcDbTrace",
+      "count": 4,
+      "disposition": "polygon_needs_semantic_review",
+      "sampleFeatureId": "CAD-cad-polygons-1081B7-008812"
+    },
+    {
+      "sourceGroup": "cad_base",
+      "cadLayer": "VUNG DAN CU",
+      "cadSpace": "paper",
+      "cadEntityType": "AcDbHatch",
+      "count": 1,
+      "disposition": "exclude_layout",
+      "sampleFeatureId": "CAD-cad-polygons-D2D34-008816"
+    },
+    {
+      "sourceGroup": "cad_base",
+      "cadLayer": "VUNG CONG NGHIEP",
+      "cadSpace": "paper",
+      "cadEntityType": "AcDbHatch",
+      "count": 1,
+      "disposition": "exclude_layout",
+      "sampleFeatureId": "CAD-cad-polygons-D2D39-008817"
+    },
+    {
+      "sourceGroup": "cad_base",
+      "cadLayer": "CNTV-HATCH",
+      "cadSpace": "paper",
+      "cadEntityType": "AcDbHatch",
+      "count": 2,
+      "disposition": "exclude_layout",
+      "sampleFeatureId": "CAD-cad-polygons-D2D3D-008818"
+    },
+    {
+      "sourceGroup": "cad_base",
+      "cadLayer": "Xr_GT Ben Luc$0$3- VUNG CANH QUAN",
+      "cadSpace": "paper",
+      "cadEntityType": "AcDbHatch",
+      "count": 1,
+      "disposition": "exclude_layout",
+      "sampleFeatureId": "CAD-cad-polygons-D2D41-008819"
+    },
+    {
+      "sourceGroup": "cad_base",
+      "cadLayer": "Table",
+      "cadSpace": "paper",
+      "cadEntityType": "AcDbWipeout",
+      "count": 4,
+      "disposition": "exclude_layout",
+      "sampleFeatureId": "CAD-cad-polygons-F0F71-008821"
+    },
+    {
+      "sourceGroup": "main_works",
+      "cadLayer": "Leader",
+      "cadSpace": "model",
+      "cadEntityType": "AcDbLeader",
+      "count": 1,
+      "disposition": "drawing_graphic_reference",
+      "sampleFeatureId": "MW-cong-trinh-chinh-03-E46A-016898"
+    },
+    {
+      "sourceGroup": "main_works",
+      "cadLayer": "PMV_TEXT",
+      "cadSpace": "model",
+      "cadEntityType": "AcDbWipeout",
+      "count": 33,
+      "disposition": "drawing_graphic_reference",
+      "sampleFeatureId": "MW-cong-trinh-chinh-03-10719B-016899"
+    },
+    {
+      "sourceGroup": "main_works",
+      "cadLayer": "Xr_Nen GT$0$DUONG NHUA",
+      "cadSpace": "model",
+      "cadEntityType": "AcDbTrace",
+      "count": 4,
+      "disposition": "polygon_needs_semantic_review",
+      "sampleFeatureId": "MW-cong-trinh-chinh-03-1081B7-016932"
+    },
+    {
+      "sourceGroup": "main_works",
+      "cadLayer": "Table",
+      "cadSpace": "model",
+      "cadEntityType": "AcDbLeader",
+      "count": 4,
+      "disposition": "drawing_graphic_reference",
+      "sampleFeatureId": "MW-cong-trinh-chinh-03-1097EB-016936"
+    },
+    {
+      "sourceGroup": "irrigation",
+      "cadLayer": "1",
+      "cadSpace": "model",
+      "cadEntityType": "AcDbBlockReference",
+      "count": 18,
+      "disposition": "polygon_needs_semantic_review",
+      "sampleFeatureId": "IRR-kenh-thuy-loi-03-81E00-020541"
+    },
+    {
+      "sourceGroup": "irrigation",
+      "cadLayer": "1",
+      "cadSpace": "model",
+      "cadEntityType": "AcDbTrace",
+      "count": 27,
+      "disposition": "polygon_needs_semantic_review",
+      "sampleFeatureId": "IRR-kenh-thuy-loi-03-81E57-020547"
+    }
+  ],
+  "namedWorkLabels": [
+    {
+      "featureId": "MW-cong-trinh-chinh-01-E3F0-008859",
+      "inferredType": "raw_water_lake",
+      "name": "Hồ nước thô",
+      "geometryType": "Point",
+      "cadEntityType": "AcDbText",
+      "layerKey": "main_works::Text ten duong",
+      "originalFile": "cong_trinh_chinh_01.geojson",
+      "sourceEntityHandle": "E3F0",
+      "disposition": "annotation_reference",
+      "approvedForLandObject": false
+    },
+    {
+      "featureId": "MW-cong-trinh-chinh-01-E3F6-008865",
+      "inferredType": "raw_water_lake",
+      "name": "Hồ nước thô",
+      "geometryType": "Point",
+      "cadEntityType": "AcDbText",
+      "layerKey": "main_works::Text ten duong",
+      "originalFile": "cong_trinh_chinh_01.geojson",
+      "sourceEntityHandle": "E3F6",
+      "disposition": "annotation_reference",
+      "approvedForLandObject": false
+    },
+    {
+      "featureId": "MW-cong-trinh-chinh-01-4702C-008933",
+      "inferredType": "water_plant",
+      "name": "NMN Hòa Khánh Tây",
+      "geometryType": "Point",
+      "cadEntityType": "AcDbMText",
+      "layerKey": "main_works::CNTV-TEXT",
+      "originalFile": "cong_trinh_chinh_01.geojson",
+      "sourceEntityHandle": "4702C",
+      "disposition": "annotation_reference",
+      "approvedForLandObject": false
+    },
+    {
+      "featureId": "MW-cong-trinh-chinh-01-D67B6-009017",
+      "inferredType": "raw_water_lake",
+      "name": "Hồ nước thô",
+      "geometryType": "Point",
+      "cadEntityType": "AcDbMText",
+      "layerKey": "main_works::CNTV-TEXT",
+      "originalFile": "cong_trinh_chinh_01.geojson",
+      "sourceEntityHandle": "D67B6",
+      "disposition": "annotation_reference",
+      "approvedForLandObject": false
+    },
+    {
+      "featureId": "MW-cong-trinh-chinh-01-F1150-009020",
+      "inferredType": "raw_water_lake",
+      "name": "Hồ nước thô",
+      "geometryType": "Point",
+      "cadEntityType": "AcDbText",
+      "layerKey": "main_works::CNTV-TEXT",
+      "originalFile": "cong_trinh_chinh_01.geojson",
+      "sourceEntityHandle": "F1150",
+      "disposition": "annotation_reference",
+      "approvedForLandObject": false
+    },
+    {
+      "featureId": "MW-cong-trinh-chinh-01-F575C-009030",
+      "inferredType": "raw_water_lake",
+      "name": "Hồ nước thô",
+      "geometryType": "Point",
+      "cadEntityType": "AcDbText",
+      "layerKey": "main_works::Text ten duong",
+      "originalFile": "cong_trinh_chinh_01.geojson",
+      "sourceEntityHandle": "F575C",
+      "disposition": "annotation_reference",
+      "approvedForLandObject": false
+    },
+    {
+      "featureId": "MW-cong-trinh-chinh-01-F5762-009036",
+      "inferredType": "raw_water_lake",
+      "name": "Hồ nước thô",
+      "geometryType": "Point",
+      "cadEntityType": "AcDbText",
+      "layerKey": "main_works::Text ten duong",
+      "originalFile": "cong_trinh_chinh_01.geojson",
+      "sourceEntityHandle": "F5762",
+      "disposition": "annotation_reference",
+      "approvedForLandObject": false
+    },
+    {
+      "featureId": "MW-cong-trinh-chinh-01-1097EE-010187",
+      "inferredType": "water_plant",
+      "name": "Nhà máy nước Đức Hòa 3",
+      "geometryType": "Point",
+      "cadEntityType": "AcDbText",
+      "layerKey": "main_works::CNTV-TEXT",
+      "originalFile": "cong_trinh_chinh_01.geojson",
+      "sourceEntityHandle": "1097EE",
+      "disposition": "annotation_reference",
+      "approvedForLandObject": false
+    },
+    {
+      "featureId": "MW-cong-trinh-chinh-01-1097F2-010188",
+      "inferredType": "water_plant",
+      "name": "Nhà máy nước Hòa Khánh Tây",
+      "geometryType": "Point",
+      "cadEntityType": "AcDbText",
+      "layerKey": "main_works::CNTV-TEXT",
+      "originalFile": "cong_trinh_chinh_01.geojson",
+      "sourceEntityHandle": "1097F2",
+      "disposition": "annotation_reference",
+      "approvedForLandObject": false
+    },
+    {
+      "featureId": "MW-cong-trinh-chinh-01-1097F4-010189",
+      "inferredType": "raw_water_lake",
+      "name": "Hồ nước thô 13ha Mỹ Hạnh",
+      "geometryType": "Point",
+      "cadEntityType": "AcDbText",
+      "layerKey": "main_works::CNTV-TEXT",
+      "originalFile": "cong_trinh_chinh_01.geojson",
+      "sourceEntityHandle": "1097F4",
+      "disposition": "annotation_reference",
+      "approvedForLandObject": false
+    },
+    {
+      "featureId": "MW-cong-trinh-chinh-01-1097FD-010190",
+      "inferredType": "raw_water_lake",
+      "name": "Hồ nước thô 7ha Hậu Nghĩa",
+      "geometryType": "Point",
+      "cadEntityType": "AcDbText",
+      "layerKey": "main_works::CNTV-TEXT",
+      "originalFile": "cong_trinh_chinh_01.geojson",
+      "sourceEntityHandle": "1097FD",
+      "disposition": "annotation_reference",
+      "approvedForLandObject": false
+    }
+  ],
+  "parcelHintLayers": [
+    {
+      "layerKey": "irrigation::ranhlang",
+      "featureCount": 551,
+      "geometryTypes": [
+        "GeometryCollection"
+      ],
+      "note": "Reference only; no verified parcel boundary or owner linkage established by this inventory."
+    },
+    {
+      "layerKey": "irrigation::SoThua",
+      "featureCount": 131,
+      "geometryTypes": [
+        "Point"
+      ],
+      "note": "Reference only; no verified parcel boundary or owner linkage established by this inventory."
+    },
+    {
+      "layerKey": "irrigation::HOVATEN",
+      "featureCount": 6,
+      "geometryTypes": [
+        "Point"
+      ],
+      "note": "Reference only; no verified parcel boundary or owner linkage established by this inventory."
+    },
+    {
+      "layerKey": "irrigation::Ranh BD",
+      "featureCount": 6,
+      "geometryTypes": [
+        "Point"
+      ],
+      "note": "Reference only; no verified parcel boundary or owner linkage established by this inventory."
+    },
+    {
+      "layerKey": "irrigation::Ranh to BD",
+      "featureCount": 5,
+      "geometryTypes": [
+        "Point"
+      ],
+      "note": "Reference only; no verified parcel boundary or owner linkage established by this inventory."
+    }
+  ],
+  "sourceCoordinatePolicy": {
+    "currentMetadata": "identified_by_spatial_crosscheck",
+    "originalBounds": {
+      "minX": -287.0421480195482,
+      "minY": -159.9999661853071,
+      "maxX": 610277.3424633015,
+      "maxY": 1222631.739032456
+    },
+    "displayTransform": "normalizedX = x - minX; normalizedY = y - minY",
+    "decisionForNewProject": "CRS_UNCONFIRMED: preserve raw CAD coordinates as SRID 0; GPS separately as SRID 4326. Read original QGIS exports or restore normalized coordinates using originalBounds; do not import normalized display coordinates as raw CAD."
+  },
+  "rawSourceFiles": [
+    {
+      "path": "source-data/converted/geojson/cad_lines.geojson",
+      "bytes": 23220061,
+      "sha256": "140897c1da067636a2506776cda783330ba2e3814140bc5412871f83d75e5dd4",
+      "featureCount": 7085,
+      "declaredCrs": null
+    },
+    {
+      "path": "source-data/converted/geojson/cad_points.geojson",
+      "bytes": 532432,
+      "sha256": "5de17b6f15015b15a6ee38cb1b566ed29d1db10ca0bf381d84bb2539ffdf1647",
+      "featureCount": 1692,
+      "declaredCrs": null
+    },
+    {
+      "path": "source-data/converted/geojson/cad_polygons.geojson",
+      "bytes": 27848,
+      "sha256": "80e95e876db4c5bbb212950563ff8da2a67fb636d6f0ec8537455f296ef488fe",
+      "featureCount": 47,
+      "declaredCrs": null
+    },
+    {
+      "path": "source-data/converted/geojson/cong_trinh_chinh_01.geojson",
+      "bytes": 435424,
+      "sha256": "00dffda208821b6e6fc170598371b4fe8bcd4edaf189b08c65eaa947879b59ac",
+      "featureCount": 1366,
+      "declaredCrs": null
+    },
+    {
+      "path": "source-data/converted/geojson/cong_trinh_chinh_02.geojson",
+      "bytes": 22878160,
+      "sha256": "7d24ddabd90bf8f17e06c427cbbc282f8246852ecb576413c093776b64271711",
+      "featureCount": 6707,
+      "declaredCrs": null
+    },
+    {
+      "path": "source-data/converted/geojson/cong_trinh_chinh_03.geojson",
+      "bytes": 24863,
+      "sha256": "3b1be60f85d186e63cf60031fd8ad073e6201b33c4a46e2c95b4bd348d6dd481",
+      "featureCount": 42,
+      "declaredCrs": null
+    },
+    {
+      "path": "source-data/converted/geojson/cong_trinh_chinh_04.geojson",
+      "bytes": 998860,
+      "sha256": "1e28911c28e4191344fed92d83015af3288fb7753864de8a7be099b914788dd4",
+      "featureCount": 44,
+      "declaredCrs": null
+    },
+    {
+      "path": "source-data/converted/geojson/kenh_thuy_loi_01.geojson",
+      "bytes": 661077,
+      "sha256": "68245c29f1ee35a438620edbc60df730b8dd303d7e7daa3f6ba508b094ba18d4",
+      "featureCount": 2203,
+      "declaredCrs": null
+    },
+    {
+      "path": "source-data/converted/geojson/kenh_thuy_loi_02.geojson",
+      "bytes": 3607421,
+      "sha256": "7f3e05c273b1c4bbbb9e66abb210de86b0bb90d1f1156fd6baad53251a55426f",
+      "featureCount": 1354,
+      "declaredCrs": null
+    },
+    {
+      "path": "source-data/converted/geojson/kenh_thuy_loi_03.geojson",
+      "bytes": 22441,
+      "sha256": "0ae4d95d461dd5ee63da37638128461cda3ef557c5e8a686406cca06ff7121b8",
+      "featureCount": 45,
+      "declaredCrs": null
+    },
+    {
+      "path": "source-data/converted/geojson/kenh_thuy_loi_04.geojson",
+      "bytes": 4080495,
+      "sha256": "a7da31a7b90b4d8e034b98f3102d938c7c357e884ef8e08a3c7173d61e7527be",
+      "featureCount": 687,
+      "declaredCrs": null
+    }
+  ],
+  "checks": {
+    "metadataFeatureCountMatches": true,
+    "layerCountSumMatches": true,
+    "rawFeatureCountMatches": true,
+    "geometryCountSumMatches": true,
+    "dispositionCountSumMatches": true,
+    "polygonLayerCountMatches": true,
+    "featureIdsUnique": true
+  },
+  "automaticPromotionCount": 0,
+  "limits": [
+    "Inventory does not establish real site boundaries, legal land categories, ownership, actual change events or survey accuracy.",
+    "Inferred source types and names are not accepted business classifications.",
+    "Polygon geometry alone does not establish a land area.",
+    "CAD and demo fallback sources must not be counted as verified land records."
+  ]
+}

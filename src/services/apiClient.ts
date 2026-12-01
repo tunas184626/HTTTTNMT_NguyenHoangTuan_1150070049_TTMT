@@ -1,6 +1,6 @@
 const DEFAULT_TIMEOUT_MS = 3500
 
-function apiUrl(path: string): string {
+export function apiUrl(path: string): string {
   const baseUrl = String(import.meta.env.VITE_API_URL ?? '/api').replace(/\/$/, '')
   return `${baseUrl}${path.startsWith('/') ? path : `/${path}`}`
 }

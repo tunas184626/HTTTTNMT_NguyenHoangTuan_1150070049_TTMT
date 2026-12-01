@@ -19,7 +19,17 @@
     "lint:backend": "npm --prefix backend run lint",
     "db:migrate": "npm --prefix backend run db:migrate",
     "db:seed": "npm --prefix backend run db:seed",
-    "supabase:check": "npm --prefix backend run supabase:check"
+    "db:import-land": "npm --prefix backend run db:import-land",
+    "test:land-ui": "node scripts/check-land-ui.mjs",
+    "test:land-map": "node scripts/check-land-map.mjs",
+    "test:land-geographic": "node scripts/check-land-geographic.mjs",
+    "test:land-usability": "node scripts/check-land-usability.mjs",
+    "supabase:check": "npm --prefix backend run supabase:check",
+    "test:land-analytics": "node scripts/check-land-analytics.mjs",
+    "test:land-sources": "node scripts/check-land-sources.mjs",
+    "test:land-registry": "node scripts/check-land-registry.mjs",
+    "test:land-changes": "node scripts/check-land-changes.mjs",
+    "test:land-work-home": "node scripts/check-land-work-home.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.116.0",
@@ -33,6 +43,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.65.0",
     "@types/leaflet": "^1.9.21",
     "@types/node": "^24.12.3",
     "@types/react": "^19.2.14",

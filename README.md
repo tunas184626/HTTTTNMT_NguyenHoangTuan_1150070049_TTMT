@@ -1,4 +1,39 @@
-# WebGIS quản lý hạ tầng cấp nước
+# WebGIS quản lý khu đất và công trình
+
+**Giao diện và cách dùng — 12/11/2026:** bấm **Cách sử dụng** trong ứng dụng để xem luồng và mở bộ hồ sơ mô phỏng. Đã sửa màn trống khi đổi phạm vi, điều hướng trên điện thoại, trạng thái lỗi/tải và biểu mẫu. Xem [hướng dẫn sử dụng đất đai](docs/LAND_USER_GUIDE.md) và [kết quả rà UI](docs/LAND_UI_AUDIT_2026-11-12.md).
+
+**Bản đồ địa lý — 11/11/2026:** mở mặc định vào nền **vệ tinh/đường phố**, bật/tắt lớp, tìm và bấm đối tượng để xem thẻ → mở nguồn CAD/hồ sơ/phiếu hoặc lập nháp. Đang đọc 1.846 feature tham chiếu từ database; GPS hồ sơ được ưu tiên và phân biệt với CAD chuyển đổi. Xem [hướng dẫn và kết quả kiểm tra](docs/LAND_GEOGRAPHIC_MAP.md).
+
+**Không gian nghiệp vụ mới:** [Ứng viên CAD → lập nháp 3 bước → hồ sơ riêng → phiếu/tài liệu/lịch sử](docs/LAND_DOSSIER_WORKSPACE.md). Màn hồ sơ có lọc, sắp xếp và CSV; tra cứu có khoanh vùng, lấy vùng đang xem, chọn tâm GPS và tìm cả nguồn CAD. Áp dụng `npm run db:migrate` đến migration **012**. Bắt đầu ở tab **Ứng viên từ CAD** để kiểm tra 64 feature nguồn hiện có và lập hồ sơ; các feature này chưa tự được duyệt thành khu đất.
+
+Dự án môn **Hệ thống thông tin Tài nguyên và Môi trường**, kế thừa source WebGIS cấp nước và phát triển theo phạm vi **khu đất/công trình trên bộ CAD hiện có**.
+
+Danh mục đối tượng, thuộc tính, loại ghi nhận hiện trạng và các đoạn đề cương cần sửa được chốt tại [Phạm vi nghiệp vụ đất đai](docs/LAND_DOMAIN_SCOPE.md). Kiểm kê 21.272 feature/162 lớp CAD và giới hạn dữ liệu được lưu tại [Kết quả kiểm kê nguồn](docs/LAND_DATA_AUDIT.json); chạy lại bằng `node scripts/audit-land-source-data.mjs`.
+
+**Trạng thái triển khai:** đã có [database](docs/LAND_DATABASE_DESIGN.md), importer và [luồng nghiệp vụ phân quyền](docs/LAND_WORKFLOW.md). Tab **Nguồn CAD** hiển thị toàn bộ bản vẽ đã nhập và tự lấy khung nhìn; bản đồ không bị giới hạn bởi 50 mục của danh sách. Có tab **Tổng quan & báo cáo**, CSV/bản in, lấy GPS chủ động và tra cứu bbox CAD/vùng/bán kính GPS. Xem [bản đồ CAD và kết quả kiểm tra](docs/LAND_MAP_2026-11-10.md), [nghiệm thu nghiệp vụ](docs/LAND_ANALYTICS_GPS_ACCEPTANCE.md).
+
+**Cập nhật 10/11/2026:** thêm duyệt hồ sơ nháp, giữ nguyên người đối chiếu khi sửa metadata/GPS, quyền đọc hồ sơ đã xóa nhất quán, thông tin địa chỉ/đơn vị/diện tích có nguồn, ảnh/PDF đính kèm và CAD tham chiếu theo vùng xem. Xem [hướng dẫn và kiểm tra mới nhất](docs/LAND_FIXES_2026-11-10.md). Chạy `npm run db:migrate` để áp dụng migration 011. Có thể chạy `npm --prefix backend run db:seed-land-demo`, rồi chọn CAD BIWASE và bật **Dữ liệu mô phỏng** để trình diễn; dữ liệu demo không phải hiện trạng thực tế.
+
+## Chạy dự án HTTTTNMT
+
+```powershell
+npm ci
+npm --prefix backend ci
+Copy-Item backend/.env.example backend/.env
+docker compose up -d postgres
+# Chờ PostgreSQL sẵn sàng trước khi migrate.
+npm run db:migrate
+npm run db:import-land
+npm run dev:backend
+```
+
+Terminal thứ hai: `npm run dev`. Backend mặc định **3002**, PostgreSQL **55432**, database/volume riêng cho HTTTTNMT; không dùng DATABASE_URL của đồ án cũ. Importer nhập 21.272 feature, cách ly geometry lỗi, không tự tạo hồ sơ đất; nhập lặp cùng snapshot được bỏ qua. Supabase cần admin đã được cấp profile và tham số `--actor` theo hướng dẫn nghiệp vụ.
+
+CAD nghiệp vụ lưu SRID 0 theo từng không gian bản vẽ; lớp CAD chuyển đổi WGS84 chỉ là tham chiếu hiển thị. GPS có cột SRID 4326 riêng và được lấy khi người dùng chủ động yêu cầu; dashboard/báo cáo chỉ dùng API module đất đai. Chạy lại `db:migrate` để áp dụng các migration còn thiếu đến 012 khi cập nhật từ phiên bản trước.
+
+## Ghi chú nền tảng cấp nước kế thừa
+
+Các ghi chú dưới đây mô tả màn cấp nước được giữ tại liên kết **Bản cấp nước kế thừa**. Cơ chế fallback, seed cấp nước và báo cáo SLA bên dưới không phải chức năng đất đai mới.
 
 Hệ thống React + TypeScript + Leaflet, kèm REST API Node.js/Express và PostgreSQL/PostGIS. Dữ liệu CAD model-space đã được kiểm tra theo `EPSG:9210` và xuất bản đồ vận hành ở `EPSG:4326`.
 
@@ -11,9 +46,9 @@ npm install
 npm run dev
 ```
 
-Vite tự chuyển tiếp `/api` sang `http://localhost:3001`. Nếu backend chưa sẵn sàng, frontend chờ tối đa 3,5 giây rồi dùng dữ liệu dự phòng để giao diện không bị treo.
+Vite tự chuyển tiếp `/api` sang `http://localhost:3002`. Nếu backend chưa sẵn sàng, frontend chờ tối đa 3,5 giây rồi dùng dữ liệu dự phòng để giao diện không bị treo.
 
-`npm run dev` chỉ chạy frontend. Để dùng API, mở terminal thứ hai và chạy `npm run dev:backend`. Lỗi proxy `ECONNREFUSED` nghĩa là Vite chưa kết nối được API ở cổng 3001; kiểm tra `http://localhost:3001/api/health/ready` để xác nhận backend và PostGIS đã sẵn sàng.
+`npm run dev` chỉ chạy frontend. Để dùng API, mở terminal thứ hai và chạy `npm run dev:backend`. Lỗi proxy `ECONNREFUSED` nghĩa là Vite chưa kết nối được API ở cổng 3002; kiểm tra `http://localhost:3002/api/health/ready` để xác nhận backend và PostGIS đã sẵn sàng.
 
 Khi dùng CAD/dữ liệu dự phòng, các tài sản và sự cố thêm/sửa được lưu riêng trong trình duyệt và ghép lại với bản đồ sau khi refresh. Các thao tác xử lý sự cố lưu tạm cũng được giữ lại. Giao diện ghi rõ “Lưu trên thiết bị”; nếu trình duyệt không lưu được, form báo lỗi thay vì báo thành công. Bản lưu tạm chưa tự động gửi lên máy chủ khi API hoạt động trở lại. Ảnh đính kèm chỉ được lưu khi tải lên máy chủ thành công.
 
@@ -56,10 +91,10 @@ npm run dev:backend
 
 Kiểm tra:
 
-- `GET http://localhost:3001/api/health/live`
-- `GET http://localhost:3001/api/health/ready`
-- `GET http://localhost:3001/api/assets?type=water_plant`
-- `GET/POST http://localhost:3001/api/incidents`
+- `GET http://localhost:3002/api/health/live`
+- `GET http://localhost:3002/api/health/ready`
+- `GET http://localhost:3002/api/assets?type=water_plant`
+- `GET/POST http://localhost:3002/api/incidents`
 
 Hướng dẫn chi tiết: [docs/BACKEND_SETUP.md](docs/BACKEND_SETUP.md).
 

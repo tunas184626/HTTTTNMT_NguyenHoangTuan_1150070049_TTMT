@@ -1,5 +1,7 @@
 # Huong dan su dung WebGIS cap nuoc BIWASE
 
+> Module khu đất/công trình hiện tại dùng [hướng dẫn sử dụng đất đai](LAND_USER_GUIDE.md), hoặc nút **Cách sử dụng** trong ứng dụng. Nội dung bên dưới dành cho màn cấp nước kế thừa.
+
 Tai lieu nay huong dan nguoi dung chay project va su dung cac tinh nang chinh cua ung dung WebGIS he thong cap nuoc.
 
 ## 1. Chuan bi moi truong

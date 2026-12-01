@@ -14,6 +14,7 @@ import { incidentsRouter } from './modules/incidents/routes.js'
 import { reportsRouter } from './modules/reports/routes.js'
 import { usersRouter } from './modules/users/routes.js'
 import { operationsRouter } from './modules/operations/routes.js'
+import { landRouter } from './modules/land/routes.js'
 
 export function createApp() {
   const app = express()
@@ -39,6 +40,7 @@ export function createApp() {
   app.use('/api/reports', reportsRouter)
   app.use('/api/users', usersRouter)
   app.use('/api/operations', operationsRouter)
+  app.use('/api/land', landRouter)
 
   app.use(notFoundHandler)
   app.use(errorHandler)

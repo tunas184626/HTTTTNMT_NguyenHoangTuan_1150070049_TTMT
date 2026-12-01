@@ -9,11 +9,13 @@ const booleanString = z
 const schema = z
   .object({
     NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
-    PORT: z.coerce.number().int().min(1).max(65_535).default(3001),
+    PORT: z.coerce.number().int().min(1).max(65_535).default(3002),
     DATABASE_URL: z.string().trim().optional(),
     DATABASE_SSL: booleanString,
     CORS_ORIGINS: z.string().default('http://localhost:5173'),
     AUTH_MODE: z.enum(['disabled', 'supabase']).default('disabled'),
+    LAND_DEV_USER_ID: z.uuid().default('00000000-0000-4000-8000-000000000001'),
+    LAND_DEV_ROLE: z.enum(['admin', 'manager', 'technician']).default('admin'),
     SUPABASE_URL: z.string().url().optional(),
     SUPABASE_JWT_AUDIENCE: z.string().default('authenticated'),
     SUPABASE_SECRET_KEY: z.string().trim().optional(),

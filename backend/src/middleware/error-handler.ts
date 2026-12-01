@@ -30,7 +30,7 @@ export const errorHandler: ErrorRequestHandler = (error, _request, response, _ne
     response.status(tooLarge ? 413 : 400).json({
       error: {
         code: tooLarge ? 'FILE_TOO_LARGE' : 'UPLOAD_ERROR',
-        message: tooLarge ? 'Ảnh không được vượt quá 8 MB' : 'Không thể đọc tệp tải lên',
+        message: tooLarge ? 'Tệp không được vượt quá 8 MB' : 'Không thể đọc tệp tải lên',
         requestId,
       },
     })

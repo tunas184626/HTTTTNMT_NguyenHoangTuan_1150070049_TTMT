@@ -42,7 +42,7 @@ export default function LoginPage() {
           </div>
           <div>
             <h1 className="font-display text-2xl font-bold tracking-wide text-slate-900">WEBGIS</h1>
-            <p className="text-sm text-slate-500">Quản lý hạ tầng cấp nước</p>
+            <p className="text-sm text-slate-500">Quản lý khu đất và công trình</p>
           </div>
         </div>
 
